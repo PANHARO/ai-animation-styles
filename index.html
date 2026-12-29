@@ -9,7 +9,7 @@
 @font-face{font-family:Inter;src:url(Inter.ttf);font-weight:100 900}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#111216,#f3f3f1);--soft:light-dark(#5a5d66,#a9acb5);--line:light-dark(#dcdde1,#2e3037);--blue:#2340e8;--yel:#ffd83d;--link:light-dark(#2340e8,#9fb0ff)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:52px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,4vw,50px)}h2{font-size:clamp(28px,3vw,40px)}h3{font:600 15px/1.4 Inter,sans-serif;margin:0 0 4px}
@@ -22,7 +22,7 @@ button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid var(--yel);
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .five article{display:flex;flex-direction:column;gap:10px}.five h2{font-size:22px}.five p{font-size:14px;line-height:1.45}
 .five a{color:#fff;font-weight:600;font-size:14px;margin-top:auto;padding:8px 0}
-.v{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;width:100%}
+.v{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:light-dark(#dfe1ea,#23262f);width:100%}
 .v>button{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;display:block}
 .v>button:focus-visible{outline:4px solid var(--yel);outline-offset:-4px}
 .v img,.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
@@ -30,8 +30,9 @@ button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid var(--yel);
 .v i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#111216;margin-left:4px}
 .v b{position:absolute;left:12px;top:12px;font:800 24px/40px Gabarito,sans-serif;width:40px;text-align:center;border-radius:8px;background:var(--yel);color:#111216;z-index:2;pointer-events:none}
 nav{scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 max(4vw,16px)}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:15px 12px}nav a:hover{text-decoration:underline}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:15px 12px}nav a:hover{text-decoration:underline}nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--link);color:var(--link)}
 .style{border-bottom:1px solid var(--line)}
+.intro{display:grid;gap:12px;grid-column:1/-1}.intro h2{font-size:clamp(30px,3.4vw,44px)}
 .style .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(24px,4vw,56px)}
 .clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;align-self:start}
 figure{margin:0}
@@ -39,19 +40,33 @@ figure{margin:0}
 figcaption{font-size:13px;line-height:1.4;color:var(--soft);margin-top:8px;overflow-wrap:anywhere}figcaption a{color:var(--ink);font-weight:600;display:block}
 .txt{display:grid;gap:16px;align-content:start}.lead{font-size:18px;line-height:1.45}
 .tag{display:inline-block;font:600 13px/26px Inter,sans-serif;padding:0 10px;border-radius:6px;background:var(--yel);color:#111216;margin:0 6px 0 0}.tag.q{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
-.prompts{grid-column:1/-1;border-radius:12px;background:light-dark(#eef0ff,#1b1f36);padding:clamp(16px,2vw,28px)}.prompts>h3{font:800 24px/1.1 Gabarito,Inter,sans-serif;margin-bottom:16px}.prompts .agent{display:flex;gap:clamp(16px,2.5vw,32px);margin-bottom:28px;align-items:center}.agent figure{flex:0 0 200px}.agent video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block;background:#000}.agent h3{font:800 28px/1.1 Gabarito,Inter,sans-serif}.agent p{font-size:16px;white-space:pre-line;max-height:330px;overflow:auto;padding-right:10px}.agent small{font-size:14px;color:var(--soft)}@media(max-width:640px){.prompts .agent{flex-direction:column;align-items:stretch}.agent figure{flex:none;width:170px}}
-.opts{display:flex;flex-wrap:wrap;gap:16px 28px;margin:4px 0 6px}.opts fieldset{border:0;padding:0;margin:0}.opts legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}.opts fieldset>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prompts{grid-column:1/-1;border-radius:14px;background:light-dark(#eef0ff,#1b1f36);padding:clamp(16px,2.4vw,32px)}
+.prompts h3{font:800 clamp(22px,2.2vw,28px)/1.1 Gabarito,Inter,sans-serif;margin:0}
+.agent{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:clamp(20px,3vw,44px);align-items:start;padding-bottom:28px;margin-bottom:24px;border-bottom:1px solid light-dark(#cfd4f2,#343a5c)}.agent.solo{grid-template-columns:minmax(0,1fr)}
+.agent>div{display:grid;gap:18px;justify-items:start}.agent>div>*{max-width:100%}
+.agent video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block;background:light-dark(#dfe1ea,#23262f)}
+.topic{display:grid;gap:6px;width:100%;font-weight:600;font-size:14px}.topic input{font:400 16px/1.3 Inter,sans-serif;width:100%;height:48px;padding:0 14px;border-radius:8px;border:1px solid light-dark(#8b93b8,#5b6289);background:var(--bg);color:var(--ink)}.topic input::placeholder{color:var(--soft);opacity:1}
+.hint{font-size:14px;line-height:1.45;color:var(--soft);min-height:2.9em;max-width:72ch}
+.go{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.go span{font-size:14px;font-weight:600}
+.text{box-sizing:border-box;width:100%;max-width:none;height:300px;overflow:auto;overscroll-behavior:auto;white-space:pre-line;overflow-wrap:anywhere;font-size:15px;padding:16px;border-radius:10px;background:var(--bg);border:1px solid light-dark(#cfd4f2,#343a5c)}
+[data-copy]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:148px;white-space:nowrap}.go [data-copy]{min-height:50px;font-size:16px;min-width:172px}
+[data-copy].ok,[data-copy].ok:hover{background:#14784a;color:#fff;filter:none}[data-copy].bad{background:#b3261e;color:#fff}
+.tick{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;left:50%;bottom:24px;z-index:20;transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;display:flex;gap:12px;align-items:center;width:max-content;max-width:min(520px,calc(100vw - 32px));padding:14px 18px;border-radius:12px;background:#14784a;color:#fff;font-size:15px;line-height:1.4;box-shadow:0 8px 30px #0006}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#toast.bad{background:#b3261e}#toast .tick{width:26px;height:26px}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:760px){.agent{grid-template-columns:minmax(0,1fr)}.agent figure{width:190px}}
+.opts{display:flex;flex-wrap:wrap;gap:16px 28px}.opts fieldset{border:0;padding:0;margin:0}.opts legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}.opts fieldset>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .opts label.o{position:relative;display:inline-flex}.opts label.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.opts label.o span{font:600 14px/42px Inter,sans-serif;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px light-dark(#8b93b8,#5b6289);background:var(--bg)}.opts label.o input:checked+span{background:var(--blue);color:#fff;box-shadow:none}.opts label.o input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
 .opts .n{font-size:14px;display:inline-flex;align-items:center;gap:8px}.opts .n input{font:600 16px/1 Inter,sans-serif;width:76px;height:42px;padding:0 10px;border-radius:8px;border:1px solid light-dark(#8b93b8,#5b6289);background:var(--bg);color:var(--ink)}
-.prompts>div:not(.agent){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}.prompts article{display:flex;flex-direction:column;gap:8px;align-items:start}.prompts h4{font-size:15px;margin:0}.prompts p{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}.prompts button{margin-top:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin-top:16px}.steps article{display:flex;flex-direction:column;gap:8px;align-items:start}.steps h4{font-size:15px;margin:0}.steps p{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}.steps button{margin-top:auto}
 details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}details ul{margin:8px 0 0;padding-left:18px;font-size:14px}li{margin-bottom:8px}
-@media(max-width:900px){.five{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:16px}.five article{flex:0 0 min(236px,66vw);scroll-snap-align:start}.style .in{grid-template-columns:minmax(0,1fr)}.clips{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}figure{flex:0 0 min(238px,62vw);scroll-snap-align:start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.five{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:16px}.five article{flex:0 0 min(236px,66vw);scroll-snap-align:start}.style .in{grid-template-columns:minmax(0,1fr)}.clips{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.clips figure{flex:0 0 min(238px,62vw);scroll-snap-align:start}}
 </style></head><body>
 <header id="top" class="band"><div class="in"><div class="head"><div><h1>AI animation styles on TikTok and Shorts</h1><p id="sub"></p></div><button id="all" type="button">Play all five, muted</button></div><div class="five" id="five"></div></div></header>
 <nav id="nav" aria-label="Styles"></nav>
 <main id="list"></main>
-<footer class="band"><div class="in"><h2 style="font-size:24px;margin-bottom:12px">What to keep in mind</h2><ul id="cav" style="margin:0;padding-left:18px;max-width:75ch"></ul><p style="margin-top:20px">Made by Zen, <a href="https://www.tiktok.com/@zenpaix9" target="_blank" rel="noopener">@zenpaix9 on TikTok</a></p></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer class="band"><div class="in"><h2 style="font-size:24px;margin-bottom:12px">What to keep in mind</h2><ul id="cav" style="margin:0;padding-left:18px;max-width:75ch"></ul><p style="margin-top:20px">Made by Zen, <a href="https://www.tiktok.com/@panharokeo" target="_blank" rel="noopener">@panharokeo on TikTok</a></p></div></footer>
 <script src="data.js?v=6219a1bf26"></script>
 <script>{
 const $=i=>document.getElementById(i),D=window.DATA,E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),U=u=>/^https?:/.test(u)?E(u):'#',L=x=>Array.isArray(x)?x.join(', '):x;
@@ -64,47 +79,77 @@ const play=(v,m)=>{const e=clips[+v.dataset.k];v.querySelector('button')?.remove
 const on=()=>[...document.querySelectorAll('.v')].filter(v=>v.querySelector('iframe'));
 const top5=[...D.top5].sort((a,b)=>a.rank-b.rank),T=Object.fromEntries(top5.map(t=>[t.id,t]));
 $('sub').textContent=D.sub;
-$('five').innerHTML=top5.map(t=>{const s=by[t.id];return `<article>${vid(s.examples[0],t.rank)}<h2>${E(s.name)}</h2><p>${E(t.short||t.reason)}</p><a href="#${E(s.id)}">See examples and prompts</a></article>`}).join('');
+$('five').innerHTML=top5.map(t=>{const s=by[t.id];return `<article>${vid(s.examples[0],t.rank)}<h2>${E(s.name)}</h2><p>${E(t.short||t.reason)}</p><a href="#${E(s.id)}">Get the prompt</a></article>`}).join('');
 const order=[...top5.map(t=>by[t.id]),...D.styles.filter(s=>!T[s.id])];
 $('nav').innerHTML=order.map(s=>`<a href="#${E(s.id)}">${E(s.nav)}</a>`).join('');
-$('list').innerHTML=order.map(s=>{const t=T[s.id];return `<section class="band style" id="${E(s.id)}"><div class="in"><div class="clips">${s.examples.map(e=>`<figure>${vid(e)}<figcaption><a href="${U(e.url)}" target="_blank" rel="noopener">${E(e.title)}</a>${E([e.author,e.views&&(/view|like/i.test(e.views)?e.views:e.views+' views'),e.platform].filter(Boolean).join(' · '))}${e.note?`<br>${E(e.note)}`:''}</figcaption></figure>`).join('')}</div>
-<div class="txt"><div><h2>${E(s.name)}</h2></div><div>${t?`<span class="tag">Top 5, no. ${t.rank}</span>`:''}<span class="tag q">${E(s.difficulty)} to make</span></div><p class="lead">${E(s.look)}</p>
-<div><h3>Why people keep watching</h3><p>${E(s.whyItWorks)}</p></div>
+$('list').innerHTML=order.map(s=>{const t=T[s.id];return `<section class="band style" id="${E(s.id)}"><div class="in"><div class="intro"><h2>${E(s.name)}</h2><div>${t?`<span class="tag">Top 5, no. ${t.rank}</span>`:''}<span class="tag q">${E(s.difficulty)} to make</span></div><p class="lead">${E(s.look)}</p></div>
+<div class="prompts"><div class="agent${s.samples.heavy||s.samples.light?'':' solo'}" data-card="${E(s.id)}"><div><h3>Copy this into your AI agent</h3>
+<label class="topic">What is your video about?<input type="text" data-topic autocomplete="off" maxlength="300" placeholder="For example: a cat who opens a coffee shop"></label>
+<div class="opts"><fieldset><legend>Quality</legend><div>${[['light','Lightweight'],['heavy','Best looking']].map(([v,l])=>`<label class="o"><input type="radio" autocomplete="off" name="q-${E(s.id)}" value="${v}" data-q><span>${l}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Video length</legend><div>${[[15,'15 sec'],[30,'30 sec'],[60,'1 min'],[120,'2 min']].map(([v,l])=>`<label class="o"><input type="radio" autocomplete="off" name="l-${E(s.id)}" value="${v}" data-l><span>${l}</span></label>`).join('')}<label class="n">or <input type="number" autocomplete="off" min="5" max="600" step="5" inputmode="numeric" data-n aria-label="Length in seconds"> seconds</label></div></fieldset>
+<fieldset><legend>Voice</legend><div>${[['ai','Free AI voice'],['own','My own voice'],['none','No voice']].map(([v,l])=>`<label class="o"><input type="radio" autocomplete="off" name="v-${E(s.id)}" value="${v}" data-v><span>${l}</span></label>`).join('')}</div></fieldset></div>
+<p class="hint" data-hint></p>
+<div class="go"><button type="button" data-copy="${E(s.id)}" data-i="agent">Copy prompt</button><span data-sum></span></div>
+<p class="text" tabindex="0" role="region" aria-label="Prompt text" data-agent="${E(s.id)}"></p><p class="hint" data-need="${E(s.id)}"></p></div>
+<figure data-fig="${E(s.id)}"></figure></div>
+<h3>Or make it step by step</h3><div class="steps">${s.prompts.map((p,i)=>`<article><h4>${E(p.label)}</h4><p>${E(p.text)}</p><button type="button" data-copy="${E(s.id)}" data-i="${i}">Copy prompt</button></article>`).join('')}</div></div>
+<div class="clips">${s.examples.map(e=>`<figure>${vid(e)}<figcaption><a href="${U(e.url)}" target="_blank" rel="noopener">${E(e.title)}</a>${E([e.author,e.views&&(/view|like/i.test(e.views)?e.views:e.views+' views'),e.platform].filter(Boolean).join(' · '))}${e.note?`<br>${E(e.note)}`:''}</figcaption></figure>`).join('')}</div>
+<div class="txt"><div><h3>Why people keep watching</h3><p>${E(s.whyItWorks)}</p></div>
 ${t?`<div><h3>Hook idea</h3><p>${E(t.hook)}</p></div><div><h3>Watch out for</h3><p>${E(t.risk)}</p></div>`:''}
 <div><h3>Used for</h3><p>${E(L(s.formats))}</p></div><div><h3>Made with</h3><p>${E(L(s.tools))}</p></div>
-<details><summary>Evidence and sources</summary><ul>${t?`<li>Ranking: ${E(t.reason)} Confidence: ${E(t.confidence)}</li>`:''}${s.evidence.map(v=>`<li>${E(v.claim)} <a href="${U(v.url)}" target="_blank" rel="noopener">Source</a>${E([v.date,v.quality].filter(Boolean).map(x=>' · '+x).join(''))}</li>`).join('')}</ul></details></div>
-<div class="prompts"><div class="agent"><figure data-fig="${E(s.id)}"></figure><article><h3>Copy this into your AI agent</h3>
-<div class="opts"><fieldset><legend>Quality</legend><div>${[['light','Lightweight'],['heavy','Best looking']].map(([v,l])=>`<label class="o"><input type="radio" name="q-${E(s.id)}" value="${v}" data-q><span>${l}</span></label>`).join('')}</div></fieldset>
-<fieldset><legend>Video length</legend><div>${[[15,'15 sec'],[30,'30 sec'],[60,'1 min'],[120,'2 min']].map(([v,l])=>`<label class="o"><input type="radio" name="l-${E(s.id)}" value="${v}" data-l><span>${l}</span></label>`).join('')}<label class="n">or <input type="number" min="5" max="600" step="5" inputmode="numeric" data-n aria-label="Length in seconds"> seconds</label></div></fieldset>
-<fieldset><legend>Voice</legend><div>${[['ai','Free AI voice'],['own','My own voice'],['none','No voice']].map(([v,l])=>`<label class="o"><input type="radio" name="v-${E(s.id)}" value="${v}" data-v><span>${l}</span></label>`).join('')}</div></fieldset></div>
-<small data-hint></small><small data-vhint></small><p tabindex="0" data-agent="${E(s.id)}"></p><button type="button" data-copy="${E(s.id)}" data-i="agent">Copy prompt</button><small data-need="${E(s.id)}"></small></article></div><h3>Or make it step by step</h3><div>${s.prompts.map((p,i)=>`<article><h4>${E(p.label)}</h4><p>${E(p.text)}</p><button type="button" data-copy="${E(s.id)}" data-i="${i}">Copy prompt</button></article>`).join('')}</div></div></div></section>`}).join('');
+<details><summary>Evidence and sources</summary><ul>${t?`<li>Ranking: ${E(t.reason)} Confidence: ${E(t.confidence)}</li>`:''}${s.evidence.map(v=>`<li>${E(v.claim)} <a href="${U(v.url)}" target="_blank" rel="noopener">Source</a>${E([v.date,v.quality].filter(Boolean).map(x=>' · '+x).join(''))}</li>`).join('')}</ul></details></div></div></section>`}).join('');
 // One choice of quality, length and voice for the whole page
-let Q='light',V='ai',secs=60,picked=false;
+let Q='light',V='ai',secs=60,picked=false,topic='';
+const all$=q=>document.querySelectorAll(q),put=(n,x)=>{if(n.textContent!==x)n.textContent=x};
+const QN={light:'Lightweight',heavy:'Best looking'},VN={ai:'Free AI voice',own:'My own voice',none:'No voice'};
+const short=n=>n%60===0?`${n/60} min`:`${n} sec`,sum=()=>`${QN[Q]}, ${short(secs)}, ${VN[V]}`;
 const len=n=>{const m=n/60;return n%60===0?`${m} minute${m>1?'s':''} (${n} seconds)`:`${n} seconds`};
-const agent=s=>{const k=Math.max(3,Math.round(secs/(Q==='light'?6:5)));return s.agent[Q].replace('{LENGTH}',len(secs)).replace('{SCENES}',k).replace('{PREVIEW}',Math.min(k,6)).replace('{SOUND}',D.voice[V].sound).replace('{SCRIPT}',D.voice[V].script).replace('{VOICE}',D.voice[V].how)};
-const draw=()=>{for(const i of document.querySelectorAll('[data-q]'))i.checked=i.value===Q;
- for(const i of document.querySelectorAll('[data-v]'))i.checked=i.value===V;
- for(const h of document.querySelectorAll('[data-vhint]'))h.textContent=D.voiceHints[V];
- for(const i of document.querySelectorAll('[data-l]'))i.checked=+i.value===secs;
- for(const i of document.querySelectorAll('[data-n]'))if(i!==document.activeElement)i.value=secs;
- for(const h of document.querySelectorAll('[data-hint]'))h.textContent=D.hints[Q]+(Q==='heavy'&&secs>30?' At this length it can take many hours.':'');
- for(const p of document.querySelectorAll('[data-agent]'))p.textContent=agent(by[p.dataset.agent]);
- for(const n of document.querySelectorAll('[data-need]'))n.textContent=by[n.dataset.need].needs[Q]+(V==='ai'?' The free voice also needs Python and internet.':'')+' Change [your topic] before you send it. Your agent shows you pictures first and waits for your yes.';
- for(const f of document.querySelectorAll('[data-fig]')){const s=by[f.dataset.fig],v=s.samples[Q]||s.samples.heavy;f.hidden=!v;if(v&&f.dataset.src!==v.src){f.dataset.src=v.src;f.innerHTML=`<video src="samples/${E(v.src)}.mp4" muted loop playsinline autoplay></video><figcaption>${E(v.note)}</figcaption>`}}};
-document.addEventListener('input',ev=>{const t=ev.target;
+const agent=s=>{const k=Math.max(3,Math.round(secs/(Q==='light'?6:5)));return s.agent[Q].replace('[your topic]',()=>topic.trim()||'[your topic]').replace('{LENGTH}',len(secs)).replace('{SCENES}',k).replace('{PREVIEW}',Math.min(k,6)).replace('{SOUND}',D.voice[V].sound).replace('{SCRIPT}',D.voice[V].script).replace('{VOICE}',D.voice[V].how)};
+const draw=()=>{for(const i of all$('[data-q]'))i.checked=i.value===Q;
+ for(const i of all$('[data-v]'))i.checked=i.value===V;
+ for(const i of all$('[data-l]'))i.checked=+i.value===secs;
+ for(const i of all$('[data-n]'))if(i!==document.activeElement)i.value=secs;
+ for(const i of all$('[data-topic]'))if(i!==document.activeElement)i.value=topic;
+ for(const h of all$('[data-hint]'))put(h,`${D.hints[Q]}${Q==='heavy'&&secs>30?' At this length it can take many hours.':''} ${D.voiceHints[V]}`);
+ for(const h of all$('[data-sum]'))put(h,sum());
+ for(const p of all$('[data-agent]'))put(p,agent(by[p.dataset.agent]));
+ for(const n of all$('[data-need]'))put(n,by[n.dataset.need].needs[Q]+(V==='ai'?' The free voice also needs Python and internet.':'')+' Your agent shows you pictures first and waits for your yes.');
+ for(const f of all$('[data-fig]')){const s=by[f.dataset.fig],v=s.samples[Q]||s.samples.heavy;f.hidden=!v;if(v&&f.dataset.src!==v.src){f.dataset.src=v.src;f.innerHTML=`<video src="samples/${E(v.src)}.mp4" poster="samples/${E(v.src)}.jpg" muted loop playsinline preload="none"></video><figcaption>${E(v.note)}</figcaption>`;see.observe(f.firstChild)}}};
+// Sample videos only play while they are on screen
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const see=new IntersectionObserver(es=>{for(const e of es){if(!e.target.isConnected)see.unobserve(e.target);else if(e.isIntersecting&&!calm)e.target.play().catch(()=>{});else e.target.pause()}},{threshold:.2});
+if(calm)document.addEventListener('click',ev=>{if(ev.target.matches('.agent video'))ev.target.paused?ev.target.play():ev.target.pause()});
+document.addEventListener('input',ev=>{const t=ev.target,box=t.closest('[data-card]'),top=box?.getBoundingClientRect().top;
  if(t.matches('[data-q]')){Q=t.value;if(!picked)secs=Q==='light'?60:15}
  else if(t.matches('[data-v]'))V=t.value;
  else if(t.matches('[data-l]')){secs=+t.value;picked=true}
  else if(t.matches('[data-n]')){const n=Math.round(+t.value);if(!(n>=5&&n<=600))return;secs=n;picked=true}
- else return;draw()});
+ else if(t.matches('[data-topic]'))topic=t.value;
+ else return;draw();
+ const d=box.getBoundingClientRect().top-top;if(Math.abs(d)>1)scrollBy(0,d)}); // other cards changed height: keep this one still
+// A browser can put old choices back after a reload or the Back button, so always show the real ones
+addEventListener('pageshow',()=>setTimeout(draw,0));
 document.addEventListener('focusout',ev=>{if(ev.target.matches('[data-n]'))ev.target.value=secs});
 draw();
 $('cav').innerHTML=[].concat(D.caveats).map(c=>`<li>${E(c)}</li>`).join('');
+const TICK='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+// Copy straight away inside the click. The newer clipboard call is only a backup, because some browsers never answer it.
+const copy=async x=>{let done=false;const h=e=>{e.clipboardData.setData('text/plain',x);e.preventDefault();e.stopImmediatePropagation();done=true},f=document.activeElement;
+ const t=document.createElement('textarea');t.value=x;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(t);t.focus({preventScroll:true});t.setSelectionRange(0,x.length);
+ document.addEventListener('copy',h,true);let ok=false;try{ok=document.execCommand('copy')}catch{}document.removeEventListener('copy',h,true);t.remove();f?.focus?.({preventScroll:true});
+ if(ok&&done)return true;
+ try{return await Promise.race([navigator.clipboard.writeText(x).then(()=>true),new Promise(r=>setTimeout(r,1500,false))])}catch{return false}};
+let tt;const toast=(ok,x)=>{const n=$('toast');n.className=ok?'on':'on bad';n.innerHTML=(ok?TICK:'')+`<span>${E(x)}</span>`;clearTimeout(tt);tt=setTimeout(()=>n.className=ok?'':'bad',ok?4500:8000)};
 document.addEventListener('click',async ev=>{const p=ev.target.closest('[data-play]'),c=ev.target.closest('[data-copy]');
  if(p){const v=p.closest('.v');on().forEach(stop);lab();play(v,false)}
- if(c){const y=by[c.dataset.copy],x=c.dataset.i==='agent'?agent(y):y.prompts[+c.dataset.i].text;let ok=true;
-  try{await navigator.clipboard.writeText(x)}catch{const t=document.createElement('textarea');t.value=x;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove();c.focus({preventScroll:true})}
-  c.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>c.textContent='Copy prompt',1600)}});
+ if(c){const y=by[c.dataset.copy],main=c.dataset.i==='agent',box=main?c.closest('[data-card]').querySelector('[data-agent]'):c.previousElementSibling;
+  const x=box.textContent,ok=await copy(x); // exactly the text on screen
+  clearTimeout(c.t);c.className=ok?'ok':'bad';c.innerHTML=ok?TICK+'Copied':'Not copied';
+  c.t=setTimeout(()=>{c.className='';c.textContent='Copy prompt'},2500);
+  if(ok)toast(true,main?`Copied: ${y.nav}, ${sum()}. ${topic.trim()?'Paste it into your AI agent.':'Paste it, then change [your topic].'}`:'Copied. '+(/\[your topic\]/.test(x)?'Paste it, then change [your topic].':'Now paste it.'));
+  else{const g=getSelection(),r=document.createRange();r.selectNodeContents(box);g.removeAllRanges();g.addRange(r);toast(false,'Your browser blocked copying. The text is selected, so press Ctrl+C, or hold it and tap Copy.')}}});
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of $('nav').children){const me=a.hash==='#'+e.target.id;me?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(me)$('nav').scrollLeft=a.offsetLeft-innerWidth/2+a.offsetWidth/2}},{rootMargin:'-30% 0px -69% 0px'});
+for(const x of all$('.style'))spy.observe(x);
 addEventListener('message',ev=>{if(ev.origin!=='https://www.tiktok.com'||!/Error/.test(ev.data?.type||''))return;
  const v=on().find(v=>v.querySelector('iframe').contentWindow===ev.source);if(!v||v.querySelector('.no'))return;
  v.insertAdjacentHTML('beforeend',`<div class="no">TikTok will not play this one here right now.<a href="${U(clips[+v.dataset.k].url)}" target="_blank" rel="noopener">Open on TikTok</a></div>`)});
