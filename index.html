@@ -75,21 +75,25 @@ ${t?`<div><h3>Hook idea</h3><p>${E(t.hook)}</p></div><div><h3>Watch out for</h3>
 <details><summary>Evidence and sources</summary><ul>${t?`<li>Ranking: ${E(t.reason)} Confidence: ${E(t.confidence)}</li>`:''}${s.evidence.map(v=>`<li>${E(v.claim)} <a href="${U(v.url)}" target="_blank" rel="noopener">Source</a>${E([v.date,v.quality].filter(Boolean).map(x=>' · '+x).join(''))}</li>`).join('')}</ul></details></div>
 <div class="prompts"><div class="agent"><figure data-fig="${E(s.id)}"></figure><article><h3>Copy this into your AI agent</h3>
 <div class="opts"><fieldset><legend>Quality</legend><div>${[['light','Lightweight'],['heavy','Best looking']].map(([v,l])=>`<label class="o"><input type="radio" name="q-${E(s.id)}" value="${v}" data-q><span>${l}</span></label>`).join('')}</div></fieldset>
-<fieldset><legend>Video length</legend><div>${[[15,'15 sec'],[30,'30 sec'],[60,'1 min'],[120,'2 min']].map(([v,l])=>`<label class="o"><input type="radio" name="l-${E(s.id)}" value="${v}" data-l><span>${l}</span></label>`).join('')}<label class="n">or <input type="number" min="5" max="600" step="5" inputmode="numeric" data-n aria-label="Length in seconds"> seconds</label></div></fieldset></div>
-<small data-hint></small><p tabindex="0" data-agent="${E(s.id)}"></p><button type="button" data-copy="${E(s.id)}" data-i="agent">Copy prompt</button><small data-need="${E(s.id)}"></small></article></div><h3>Or make it step by step</h3><div>${s.prompts.map((p,i)=>`<article><h4>${E(p.label)}</h4><p>${E(p.text)}</p><button type="button" data-copy="${E(s.id)}" data-i="${i}">Copy prompt</button></article>`).join('')}</div></div></div></section>`}).join('');
-// One choice of quality and length for the whole page
-let Q='light',secs=60,picked=false;
+<fieldset><legend>Video length</legend><div>${[[15,'15 sec'],[30,'30 sec'],[60,'1 min'],[120,'2 min']].map(([v,l])=>`<label class="o"><input type="radio" name="l-${E(s.id)}" value="${v}" data-l><span>${l}</span></label>`).join('')}<label class="n">or <input type="number" min="5" max="600" step="5" inputmode="numeric" data-n aria-label="Length in seconds"> seconds</label></div></fieldset>
+<fieldset><legend>Voice</legend><div>${[['ai','Free AI voice'],['own','My own voice'],['none','No voice']].map(([v,l])=>`<label class="o"><input type="radio" name="v-${E(s.id)}" value="${v}" data-v><span>${l}</span></label>`).join('')}</div></fieldset></div>
+<small data-hint></small><small data-vhint></small><p tabindex="0" data-agent="${E(s.id)}"></p><button type="button" data-copy="${E(s.id)}" data-i="agent">Copy prompt</button><small data-need="${E(s.id)}"></small></article></div><h3>Or make it step by step</h3><div>${s.prompts.map((p,i)=>`<article><h4>${E(p.label)}</h4><p>${E(p.text)}</p><button type="button" data-copy="${E(s.id)}" data-i="${i}">Copy prompt</button></article>`).join('')}</div></div></div></section>`}).join('');
+// One choice of quality, length and voice for the whole page
+let Q='light',V='ai',secs=60,picked=false;
 const len=n=>{const m=n/60;return n%60===0?`${m} minute${m>1?'s':''} (${n} seconds)`:`${n} seconds`};
-const agent=s=>{const k=Math.max(3,Math.round(secs/(Q==='light'?6:5)));return s.agent[Q].replace('{LENGTH}',len(secs)).replace('{SCENES}',k).replace('{PREVIEW}',Math.min(k,6))};
+const agent=s=>{const k=Math.max(3,Math.round(secs/(Q==='light'?6:5)));return s.agent[Q].replace('{LENGTH}',len(secs)).replace('{SCENES}',k).replace('{PREVIEW}',Math.min(k,6)).replace('{SOUND}',D.voice[V].sound).replace('{SCRIPT}',D.voice[V].script).replace('{VOICE}',D.voice[V].how)};
 const draw=()=>{for(const i of document.querySelectorAll('[data-q]'))i.checked=i.value===Q;
+ for(const i of document.querySelectorAll('[data-v]'))i.checked=i.value===V;
+ for(const h of document.querySelectorAll('[data-vhint]'))h.textContent=D.voiceHints[V];
  for(const i of document.querySelectorAll('[data-l]'))i.checked=+i.value===secs;
  for(const i of document.querySelectorAll('[data-n]'))if(i!==document.activeElement)i.value=secs;
  for(const h of document.querySelectorAll('[data-hint]'))h.textContent=D.hints[Q]+(Q==='heavy'&&secs>30?' At this length it can take many hours.':'');
  for(const p of document.querySelectorAll('[data-agent]'))p.textContent=agent(by[p.dataset.agent]);
- for(const n of document.querySelectorAll('[data-need]'))n.textContent=by[n.dataset.need].needs[Q]+' Change [your topic] before you send it. Your agent shows you pictures first and waits for your yes.';
+ for(const n of document.querySelectorAll('[data-need]'))n.textContent=by[n.dataset.need].needs[Q]+(V==='ai'?' The free voice also needs Python and internet.':'')+' Change [your topic] before you send it. Your agent shows you pictures first and waits for your yes.';
  for(const f of document.querySelectorAll('[data-fig]')){const s=by[f.dataset.fig],v=s.samples[Q]||s.samples.heavy;f.hidden=!v;if(v&&f.dataset.src!==v.src){f.dataset.src=v.src;f.innerHTML=`<video src="samples/${E(v.src)}.mp4" muted loop playsinline autoplay></video><figcaption>${E(v.note)}</figcaption>`}}};
 document.addEventListener('input',ev=>{const t=ev.target;
  if(t.matches('[data-q]')){Q=t.value;if(!picked)secs=Q==='light'?60:15}
+ else if(t.matches('[data-v]'))V=t.value;
  else if(t.matches('[data-l]')){secs=+t.value;picked=true}
  else if(t.matches('[data-n]')){const n=Math.round(+t.value);if(!(n>=5&&n<=600))return;secs=n;picked=true}
  else return;draw()});
