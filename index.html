@@ -40,6 +40,9 @@ figcaption{font-size:13px;line-height:1.4;color:var(--soft);margin-top:8px;overf
 .txt{display:grid;gap:16px;align-content:start}.lead{font-size:18px;line-height:1.45}
 .tag{display:inline-block;font:600 13px/26px Inter,sans-serif;padding:0 10px;border-radius:6px;background:var(--yel);color:#111216;margin:0 6px 0 0}.tag.q{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .prompts{grid-column:1/-1;border-radius:12px;background:light-dark(#eef0ff,#1b1f36);padding:clamp(16px,2vw,28px)}.prompts>h3{font:800 24px/1.1 Gabarito,Inter,sans-serif;margin-bottom:16px}.prompts .agent{display:flex;gap:clamp(16px,2.5vw,32px);margin-bottom:28px;align-items:center}.agent figure{flex:0 0 200px}.agent video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block;background:#000}.agent h3{font:800 28px/1.1 Gabarito,Inter,sans-serif}.agent p{font-size:16px;white-space:pre-line;max-height:330px;overflow:auto;padding-right:10px}.agent small{font-size:14px;color:var(--soft)}@media(max-width:640px){.prompts .agent{flex-direction:column;align-items:stretch}.agent figure{flex:none;width:170px}}
+.opts{display:flex;flex-wrap:wrap;gap:16px 28px;margin:4px 0 6px}.opts fieldset{border:0;padding:0;margin:0}.opts legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}.opts fieldset>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opts label.o{position:relative;display:inline-flex}.opts label.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.opts label.o span{font:600 14px/42px Inter,sans-serif;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px light-dark(#8b93b8,#5b6289);background:var(--bg)}.opts label.o input:checked+span{background:var(--blue);color:#fff;box-shadow:none}.opts label.o input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
+.opts .n{font-size:14px;display:inline-flex;align-items:center;gap:8px}.opts .n input{font:600 16px/1 Inter,sans-serif;width:76px;height:42px;padding:0 10px;border-radius:8px;border:1px solid light-dark(#8b93b8,#5b6289);background:var(--bg);color:var(--ink)}
 .prompts>div:not(.agent){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}.prompts article{display:flex;flex-direction:column;gap:8px;align-items:start}.prompts h4{font-size:15px;margin:0}.prompts p{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}.prompts button{margin-top:auto}
 details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}details ul{margin:8px 0 0;padding-left:18px;font-size:14px}li{margin-bottom:8px}
 @media(max-width:900px){.five{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:16px}.five article{flex:0 0 min(236px,66vw);scroll-snap-align:start}.style .in{grid-template-columns:minmax(0,1fr)}.clips{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}figure{flex:0 0 min(238px,62vw);scroll-snap-align:start}}
@@ -70,11 +73,32 @@ $('list').innerHTML=order.map(s=>{const t=T[s.id];return `<section class="band s
 ${t?`<div><h3>Hook idea</h3><p>${E(t.hook)}</p></div><div><h3>Watch out for</h3><p>${E(t.risk)}</p></div>`:''}
 <div><h3>Used for</h3><p>${E(L(s.formats))}</p></div><div><h3>Made with</h3><p>${E(L(s.tools))}</p></div>
 <details><summary>Evidence and sources</summary><ul>${t?`<li>Ranking: ${E(t.reason)} Confidence: ${E(t.confidence)}</li>`:''}${s.evidence.map(v=>`<li>${E(v.claim)} <a href="${U(v.url)}" target="_blank" rel="noopener">Source</a>${E([v.date,v.quality].filter(Boolean).map(x=>' · '+x).join(''))}</li>`).join('')}</ul></details></div>
-<div class="prompts"><div class="agent">${s.sample?`<figure><video src="samples/${E(s.sample)}.mp4" muted loop playsinline autoplay></video><figcaption>Real test: “${E(s.topic)}”. Made by Claude Code (Opus 5.6) with Blender.</figcaption></figure>`:''}<article><h3>Copy this into your AI agent</h3><p tabindex="0">${E(s.agent)}</p><button type="button" data-copy="${E(s.id)}" data-i="agent">Copy prompt</button><small>For agents that can run programs, such as Claude Code or Codex. ${s.sample?"You need Blender and ffmpeg installed (both free). ":""}Change [your topic] first.</small></article></div><h3>Or make it step by step</h3><div>${s.prompts.map((p,i)=>`<article><h4>${E(p.label)}</h4><p>${E(p.text)}</p><button type="button" data-copy="${E(s.id)}" data-i="${i}">Copy prompt</button></article>`).join('')}</div></div></div></section>`}).join('');
+<div class="prompts"><div class="agent"><figure data-fig="${E(s.id)}"></figure><article><h3>Copy this into your AI agent</h3>
+<div class="opts"><fieldset><legend>Quality</legend><div>${[['light','Lightweight'],['heavy','Best looking']].map(([v,l])=>`<label class="o"><input type="radio" name="q-${E(s.id)}" value="${v}" data-q><span>${l}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Video length</legend><div>${[[15,'15 sec'],[30,'30 sec'],[60,'1 min'],[120,'2 min']].map(([v,l])=>`<label class="o"><input type="radio" name="l-${E(s.id)}" value="${v}" data-l><span>${l}</span></label>`).join('')}<label class="n">or <input type="number" min="5" max="600" step="5" inputmode="numeric" data-n aria-label="Length in seconds"> seconds</label></div></fieldset></div>
+<small data-hint></small><p tabindex="0" data-agent="${E(s.id)}"></p><button type="button" data-copy="${E(s.id)}" data-i="agent">Copy prompt</button><small data-need="${E(s.id)}"></small></article></div><h3>Or make it step by step</h3><div>${s.prompts.map((p,i)=>`<article><h4>${E(p.label)}</h4><p>${E(p.text)}</p><button type="button" data-copy="${E(s.id)}" data-i="${i}">Copy prompt</button></article>`).join('')}</div></div></div></section>`}).join('');
+// One choice of quality and length for the whole page
+let Q='light',secs=60,picked=false;
+const len=n=>{const m=n/60;return n%60===0?`${m} minute${m>1?'s':''} (${n} seconds)`:`${n} seconds`};
+const agent=s=>{const k=Math.max(3,Math.round(secs/(Q==='light'?6:5)));return s.agent[Q].replace('{LENGTH}',len(secs)).replace('{SCENES}',k).replace('{PREVIEW}',Math.min(k,6))};
+const draw=()=>{for(const i of document.querySelectorAll('[data-q]'))i.checked=i.value===Q;
+ for(const i of document.querySelectorAll('[data-l]'))i.checked=+i.value===secs;
+ for(const i of document.querySelectorAll('[data-n]'))if(i!==document.activeElement)i.value=secs;
+ for(const h of document.querySelectorAll('[data-hint]'))h.textContent=D.hints[Q]+(Q==='heavy'&&secs>30?' At this length it can take many hours.':'');
+ for(const p of document.querySelectorAll('[data-agent]'))p.textContent=agent(by[p.dataset.agent]);
+ for(const n of document.querySelectorAll('[data-need]'))n.textContent=by[n.dataset.need].needs[Q]+' Change [your topic] before you send it. Your agent shows you pictures first and waits for your yes.';
+ for(const f of document.querySelectorAll('[data-fig]')){const s=by[f.dataset.fig],v=s.samples[Q]||s.samples.heavy;f.hidden=!v;if(v&&f.dataset.src!==v.src){f.dataset.src=v.src;f.innerHTML=`<video src="samples/${E(v.src)}.mp4" muted loop playsinline autoplay></video><figcaption>${E(v.note)}</figcaption>`}}};
+document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.matches('[data-q]')){Q=t.value;if(!picked)secs=Q==='light'?60:15}
+ else if(t.matches('[data-l]')){secs=+t.value;picked=true}
+ else if(t.matches('[data-n]')){const n=Math.round(+t.value);if(!(n>=5&&n<=600))return;secs=n;picked=true}
+ else return;draw()});
+document.addEventListener('focusout',ev=>{if(ev.target.matches('[data-n]'))ev.target.value=secs});
+draw();
 $('cav').innerHTML=[].concat(D.caveats).map(c=>`<li>${E(c)}</li>`).join('');
 document.addEventListener('click',async ev=>{const p=ev.target.closest('[data-play]'),c=ev.target.closest('[data-copy]');
  if(p){const v=p.closest('.v');on().forEach(stop);lab();play(v,false)}
- if(c){const y=by[c.dataset.copy],x=c.dataset.i==='agent'?y.agent:y.prompts[+c.dataset.i].text;let ok=true;
+ if(c){const y=by[c.dataset.copy],x=c.dataset.i==='agent'?agent(y):y.prompts[+c.dataset.i].text;let ok=true;
   try{await navigator.clipboard.writeText(x)}catch{const t=document.createElement('textarea');t.value=x;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove();c.focus({preventScroll:true})}
   c.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>c.textContent='Copy prompt',1600)}});
 addEventListener('message',ev=>{if(ev.origin!=='https://www.tiktok.com'||!/Error/.test(ev.data?.type||''))return;
